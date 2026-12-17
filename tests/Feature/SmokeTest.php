@@ -17,7 +17,7 @@ class SmokeTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Tractor Sarthi', false)
-            ->assertSee('Find the right tractor');
+            ->assertSeeText('Find the right tractor');
     }
 
     public function test_the_login_page_renders(): void

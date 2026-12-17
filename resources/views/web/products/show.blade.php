@@ -83,7 +83,7 @@
 
             <div class="my-3">
                 <div class="kj-label">{{ __('Ex-showroom price') }}</div>
-                <div class="h3 mb-0" style="font-family:Archivo,sans-serif;">
+                <div class="h3 mb-0" style="font-family:var(--kj-font);">
                     {{ \App\Domain\Catalog\Services\PriceService::range($product->price_min, $product->price_max) }}
                 </div>
             </div>

@@ -103,7 +103,7 @@
 
             <div class="my-3">
                 <div class="kj-label">{{ __('Asking price') }}</div>
-                <div class="h3 mb-0" style="font-family:Archivo,sans-serif;">
+                <div class="h3 mb-0" style="font-family:var(--kj-font);">
                     ₹{{ number_format((float) $listing->expected_price) }}
                 </div>
                 @if ($listing->is_price_negotiable)

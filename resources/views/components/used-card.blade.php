@@ -29,7 +29,7 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center gap-2">
-            <span class="fw-bold" style="font-family:Archivo,sans-serif;">
+            <span class="fw-bold" style="font-family:var(--kj-font);">
                 ₹{{ number_format((float) $listing->expected_price) }}
             </span>
             @if ($listing->is_verified)

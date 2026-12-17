@@ -180,7 +180,7 @@ $(function () {
     var green = '#15703A', greenSoft = 'rgba(21,112,58,.12)', ink3 = '#6B7B70';
     var line = { borderWidth: 2, tension: .3, pointRadius: 0, pointHoverRadius: 4 };
 
-    Chart.defaults.font.family = 'IBM Plex Sans, system-ui, sans-serif';
+    Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
     Chart.defaults.color = ink3;
 
     new Chart(document.getElementById('chart-overview'), {

@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Tractor Sarthi">
-  <defs><mask id="ts-fav" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
-    <rect width="32" height="32" fill="#FFFFFF"/>
-    <circle cx="11" cy="21" r="7" fill="#000000"/><circle cx="24" cy="22.5" r="5.2" fill="#000000"/>
-  </mask></defs>
-  <rect width="32" height="32" rx="7" fill="#15703A"/>
-  <path d="M5 18v-3h5V8h7v4h8v6z" fill="#FFFFFF" mask="url(#ts-fav)"/>
-  <circle cx="11" cy="21" r="5.4" fill="none" stroke="#FFFFFF" stroke-width="2.8"/>
-  <circle cx="24" cy="22.5" r="3.6" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+<defs><linearGradient id="tsfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22A35A"/><stop offset="1" stop-color="#0B3D20"/></linearGradient><mask id="tsf" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><circle cx="11" cy="21" r="7.2" fill="#000"/><circle cx="24" cy="22.5" r="5.2" fill="#000"/></mask></defs>
+<rect width="32" height="32" rx="8" fill="url(#tsfg)"/>
+<path d="M6 19V10a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4h7a2 2 0 0 1 2 2v3z" fill="#FFFFFF" mask="url(#tsf)"/>
+<circle cx="11" cy="21" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="24" cy="22.5" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
 </svg>

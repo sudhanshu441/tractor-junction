@@ -25,7 +25,7 @@
         </h3>
 
         <div class="d-flex justify-content-between align-items-center gap-2">
-            <span class="fw-bold" style="font-family:Archivo,sans-serif;">
+            <span class="fw-bold" style="font-family:var(--kj-font);">
                 {{ \App\Domain\Catalog\Services\PriceService::range($product->price_min, $product->price_max) }}
             </span>
             @if ($product->hp_label)

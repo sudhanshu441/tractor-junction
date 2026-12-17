@@ -10,7 +10,7 @@
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
                 <div class="kj-eyebrow">{{ __("India's rural machinery marketplace") }}</div>
-                <h1 class="display-6 mt-2 mb-2">{{ __('Find the right tractor, at the right price, near you.') }}</h1>
+                <h1 class="display-5 mt-2 mb-3"><x-accent :text="__('Find the right tractor, at the right price, near you.')" :word="__('right tractor')" /></h1>
                 <p class="text-muted-2 mb-4" style="max-width: 56ch;">
                     {{ __(':models models from :brands brands, with on-road prices for every state.', ['models' => number_format($stats['models']), 'brands' => $stats['brands']]) }}
                 </p>

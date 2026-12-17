@@ -1,6 +1,7 @@
 /* ==========================================================================
    Tractor Sarthi — brand layer over Bootstrap 5.3
-   White surfaces carry content; green carries the brand.
+   Soft, rounded and green: white cards float on a green-washed ground, actions
+   are pills, and the active thing is always the darkest green on the page.
    Tokens mirror docs/09-BRAND-GUIDE.md. Change them here, nowhere else.
    ========================================================================== */
 
@@ -10,23 +11,29 @@
   --kj-green-700: #15703A;
   --kj-green-600: #1B8C48;
   --kj-green-400: #4FB273;
-  --kj-green-100: #E4F2E8;
-  --kj-green-50:  #F1F8F3;
+  --kj-green-200: #B8EBA0;   /* light green — accents on dark green, tinted tiles */
+  --kj-green-100: #E3F6DA;
+  --kj-green-50:  #F1FAEC;
 
   --kj-surface:   #FFFFFF;
-  --kj-ground:    #F4F8F5;
-  --kj-sunk:      #E9F1EB;
+  --kj-ground:    #F3F8F1;
+  --kj-sunk:      #E9F2E6;
   --kj-ink:       #0E1B13;
-  --kj-ink-2:     #415447;
-  --kj-ink-3:     #6D8175;
-  --kj-line:      #DCE8E0;
+  --kj-ink-2:     #3F5245;
+  --kj-ink-3:     #6A7D70;
+  --kj-line:      #E1EBDD;
 
   --kj-danger:    #B42318;  --kj-danger-soft: #FDECEA;
   --kj-warn:      #B54708;  --kj-warn-soft:   #FCF0E4;
   --kj-info:      #175CD3;  --kj-info-soft:   #E8F0FD;
 
-  --kj-radius:    .625rem;
-  --kj-shadow:    0 1px 2px rgba(14,27,19,.05), 0 10px 26px -14px rgba(14,27,19,.22);
+  --kj-radius:    1rem;
+  --kj-radius-lg: 1.5rem;
+  --kj-shadow-sm: 0 1px 2px rgba(11,61,32,.04), 0 4px 14px -6px rgba(11,61,32,.10);
+  --kj-shadow:    0 1px 2px rgba(11,61,32,.05), 0 14px 34px -16px rgba(11,61,32,.24);
+
+  --kj-font: "Plus Jakarta Sans", "IBM Plex Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kj-font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
 
   /* Bootstrap overrides */
   --bs-primary: var(--kj-green-700);
@@ -34,32 +41,66 @@
   --bs-body-bg: var(--kj-ground);
   --bs-body-color: var(--kj-ink);
   --bs-border-color: var(--kj-line);
-  --bs-border-radius: var(--kj-radius);
+  --bs-border-radius: .75rem;
+  --bs-border-radius-sm: .5rem;
+  --bs-border-radius-lg: var(--kj-radius);
   --bs-link-color: var(--kj-green-700);
+  --bs-link-color-rgb: 21, 112, 58;
   --bs-link-hover-color: var(--kj-green-900);
+  --bs-link-hover-color-rgb: 11, 61, 32;
   /* Devanagari sits in the stack for every element, not only Hindi pages: a
      model name or a place name in Hindi appears inside English copy too. */
-  --bs-font-sans-serif: "IBM Plex Sans", "IBM Plex Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-font-sans-serif: var(--kj-font);
 }
 
 body {
-  background: var(--kj-ground);
+  /* Soft wash of light green from the corners; fixed so long pages don't band. */
+  background:
+    radial-gradient(1100px 560px at 105% -10%, #DCF3CF 0%, rgba(220,243,207,0) 60%),
+    radial-gradient(900px 520px at -10% 105%, #E2F4E8 0%, rgba(226,244,232,0) 60%),
+    var(--kj-ground);
+  background-attachment: fixed;
   color: var(--kj-ink);
   font-family: var(--bs-font-sans-serif);
   font-size: .9375rem;
 }
 
 h1, h2, h3, h4, h5, .display-font {
-  font-family: "Archivo", "IBM Plex Sans Devanagari", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--kj-font);
   font-weight: 700;
-  letter-spacing: -.015em;
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
+h1, .display-6 { font-weight: 800; letter-spacing: -.035em; }
+
+/* The one italic serif word in a heading — "Find the *right* tractor". Use it
+   once per heading, on the word that carries the meaning. */
+.kj-accent {
+  font-family: var(--kj-font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: var(--kj-green-700);
+  padding: 0 .06em;
+  background: linear-gradient(transparent 58%, var(--kj-green-100) 58%, var(--kj-green-100) 92%, transparent 92%);
+}
+.kj-page-title { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.1; margin-bottom: .35rem; }
+.kj-page-sub { color: var(--kj-ink-2); font-size: 1rem; margin-bottom: 0; }
 
 .mono, .kj-data { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
 .num { font-variant-numeric: tabular-nums; }
 
-/* ---------- buttons ---------- */
+/* ---------- buttons: pills ---------- */
+.btn {
+  --bs-btn-border-radius: 999px;
+  --bs-btn-padding-x: 1.1rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x-sm: .85rem;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.btn-sm { --bs-btn-border-radius: 999px; --bs-btn-padding-x: .85rem; }
+.btn-lg { --bs-btn-border-radius: 999px; --bs-btn-padding-x: 1.5rem; }
+.input-group > .btn { --bs-btn-border-radius: 999px; }
 .btn-primary {
   --bs-btn-bg: var(--kj-green-700);
   --bs-btn-border-color: var(--kj-green-700);
@@ -78,38 +119,94 @@ h1, h2, h3, h4, h5, .display-font {
   --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: #082C17;
   --bs-btn-hover-border-color: #082C17;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #061F10;
+  --bs-btn-active-border-color: #061F10;
   font-weight: 600;
 }
-.btn-outline-primary {
-  --bs-btn-color: var(--kj-green-700);
+/* Outline buttons read as white pills on the washed ground, like segmented chips. */
+.btn-outline-primary, .btn-outline-secondary {
+  --bs-btn-color: var(--kj-green-900);
+  --bs-btn-bg: var(--kj-surface);
   --bs-btn-border-color: var(--kj-line);
-  --bs-btn-hover-bg: var(--kj-green-700);
-  --bs-btn-hover-border-color: var(--kj-green-700);
-  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--kj-green-100);
+  --bs-btn-hover-border-color: var(--kj-green-100);
+  --bs-btn-hover-color: var(--kj-green-900);
+  --bs-btn-active-bg: var(--kj-green-900);
+  --bs-btn-active-border-color: var(--kj-green-900);
+  --bs-btn-active-color: #fff;
   /* Bootstrap's default disabled colour is its own blue; keep it in our palette. */
   --bs-btn-disabled-color: var(--kj-ink-3);
   --bs-btn-disabled-border-color: var(--kj-line);
   --bs-btn-disabled-bg: transparent;
   font-weight: 600;
+  box-shadow: var(--kj-shadow-sm);
 }
+/* Round arrow button at the foot of an action tile. */
+.kj-go {
+  width: 2rem; height: 2rem; border-radius: 50%; flex: none;
+  display: inline-grid; place-items: center;
+  background: var(--kj-green-900); color: #fff; text-decoration: none;
+  transition: transform .15s ease;
+}
+.kj-go:hover { color: #fff; transform: translateX(2px); }
+
+/* Status chip with a dot — "● Dashboard", "● Verified dealer". */
+.kj-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: var(--kj-surface); border-radius: 999px;
+  padding: .3rem .8rem; font-size: .8125rem; font-weight: 600; color: var(--kj-ink);
+  box-shadow: var(--kj-shadow-sm);
+}
+.kj-chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--kj-green-600); }
 
 /* ---------- surfaces ---------- */
 .card {
   --bs-card-bg: var(--kj-surface);
-  --bs-card-border-color: var(--kj-line);
-  --bs-card-border-radius: var(--kj-radius);
+  --bs-card-border-color: transparent;
+  --bs-card-border-radius: var(--kj-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--kj-radius-lg) - 1px);
+  --bs-card-cap-bg: transparent;
+  box-shadow: var(--kj-shadow-sm);
 }
-.kj-panel { background: var(--kj-surface); border: 1px solid var(--kj-line); border-radius: var(--kj-radius); }
-.kj-tint   { background: var(--kj-green-100); }
+.kj-panel { background: var(--kj-surface); border: 0; border-radius: var(--kj-radius-lg); box-shadow: var(--kj-shadow-sm); }
+.kj-tint   { background: linear-gradient(135deg, var(--kj-green-100) 0%, var(--kj-green-50) 55%, #FFFFFF 100%); }
 .kj-wash   { background: var(--kj-green-50); }
 
 /* ---------- stat tiles ---------- */
-.kj-stat { background: var(--kj-surface); border: 1px solid var(--kj-line); border-radius: var(--kj-radius); padding: 1rem; }
-.kj-stat .k { font-size: .6875rem; text-transform: uppercase; letter-spacing: .07em; color: var(--kj-ink-3); font-weight: 600; }
-.kj-stat .v { font-family: "Archivo", sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; margin-top: .15rem; font-variant-numeric: tabular-nums; }
-.kj-stat .d { font-size: .75rem; color: var(--kj-ink-3); }
-.kj-stat.is-alert { border-color: var(--kj-warn); background: var(--kj-warn-soft); }
+.kj-stat {
+  background: var(--kj-surface); border: 0; border-radius: var(--kj-radius-lg);
+  padding: 1.1rem 1.15rem; height: 100%; box-shadow: var(--kj-shadow-sm);
+}
+.kj-stat .k { font-size: .8125rem; color: var(--kj-ink-2); font-weight: 600; }
+.kj-stat .v { font-family: var(--kj-font); font-size: 2rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.15; margin-top: .35rem; font-variant-numeric: tabular-nums; }
+.kj-stat .d { font-size: .8125rem; color: var(--kj-ink-3); }
+.kj-stat.is-alert { background: var(--kj-warn-soft); box-shadow: inset 0 0 0 1.5px var(--kj-warn); }
 .kj-stat.is-alert .k, .kj-stat.is-alert .v, .kj-stat.is-alert .d { color: var(--kj-warn); }
+
+/* Action tiles: big number, one line of context, a round arrow. Three green
+   tints so a row of them reads as a set, not a rainbow. */
+.kj-tile {
+  position: relative; display: flex; flex-direction: column; gap: .6rem;
+  border-radius: var(--kj-radius-lg); padding: 1.15rem 1.2rem; height: 100%;
+  background: var(--kj-surface); color: var(--kj-ink); text-decoration: none;
+  box-shadow: var(--kj-shadow-sm); transition: transform .15s ease, box-shadow .15s ease;
+}
+a.kj-tile:hover { color: var(--kj-ink); transform: translateY(-2px); box-shadow: var(--kj-shadow); }
+.kj-tile .kj-tile-head { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: .9rem; line-height: 1.3; }
+.kj-tile .kj-tile-icon {
+  width: 2rem; height: 2rem; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: rgba(255,255,255,.75); color: var(--kj-green-900);
+}
+.kj-tile .kj-tile-value { font-size: 2.4rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.kj-tile .kj-tile-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: auto; font-size: .8125rem; color: var(--kj-ink-2); }
+.kj-tile--lime  { background: linear-gradient(160deg, #D5F2C4, #C3EBAE); }
+.kj-tile--mint  { background: linear-gradient(160deg, #DDF3E6, #CBEBD8); }
+.kj-tile--sage  { background: linear-gradient(160deg, #E8F1DA, #DCE9C8); }
+.kj-tile--deep  { background: linear-gradient(160deg, #15703A, #0B3D20); color: #fff; }
+.kj-tile--deep .kj-tile-foot { color: rgba(255,255,255,.8); }
+.kj-tile--deep .kj-go { background: var(--kj-green-200); color: var(--kj-green-900); }
+.kj-tile--alert { background: var(--kj-surface); box-shadow: inset 0 0 0 1.5px var(--kj-warn), var(--kj-shadow-sm); }
 
 /* ---------- badges (state, never brand) ---------- */
 .badge-ok    { background: var(--kj-green-100); color: var(--kj-green-900); }
@@ -117,57 +214,103 @@ h1, h2, h3, h4, h5, .display-font {
 .badge-bad   { background: var(--kj-danger-soft);color: var(--kj-danger); }
 .badge-info  { background: var(--kj-info-soft);  color: var(--kj-info); }
 .badge-muted { background: var(--kj-sunk);       color: var(--kj-ink-2); }
-.badge[class*="badge-"] { font-weight: 600; font-size: .6875rem; padding: .25rem .5rem; border-radius: 999px; }
+.badge[class*="badge-"] { font-weight: 600; font-size: .6875rem; padding: .3rem .55rem; border-radius: 999px; }
 
 /* ---------- labels & helpers ---------- */
-.kj-label { font-size: .6875rem; text-transform: uppercase; letter-spacing: .07em; color: var(--kj-ink-3); font-weight: 600; }
-.kj-eyebrow { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--kj-ink-3); font-weight: 600; }
+.kj-label { font-size: .75rem; letter-spacing: .02em; color: var(--kj-ink-3); font-weight: 600; }
+.kj-eyebrow { font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--kj-green-700); font-weight: 700; }
 .text-muted-2 { color: var(--kj-ink-3) !important; }
+.kj-section-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; margin: 0; }
 
 /* ---------- public header ---------- */
-.kj-header { background: var(--kj-surface); border-bottom: 1px solid var(--kj-line); }
-.kj-header .nav-link { color: var(--kj-ink-2); font-size: .875rem; font-weight: 500; }
-.kj-header .nav-link:hover, .kj-header .nav-link.active { color: var(--kj-green-700); }
-.kj-logo { height: 38px; width: auto; }
+.kj-header {
+  background: rgba(255,255,255,.82);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid rgba(225,235,221,.8);
+}
+.kj-header .nav-link { color: var(--kj-ink-2); font-size: .875rem; font-weight: 600; border-radius: 999px; padding: .45rem .85rem !important; }
+.kj-header .nav-link:hover { color: var(--kj-green-900); background: var(--kj-green-50); }
+.kj-header .nav-link.active, .kj-header .nav-link.show { color: #fff; background: var(--kj-green-900); }
+.kj-logo { height: 40px; width: auto; }
+.dropdown-menu { --bs-dropdown-border-color: var(--kj-line); --bs-dropdown-border-radius: 1rem; --bs-dropdown-link-active-bg: var(--kj-green-900); --bs-dropdown-link-hover-bg: var(--kj-green-50); box-shadow: var(--kj-shadow); padding: .35rem; }
+.dropdown-item { border-radius: .6rem; font-size: .875rem; }
 
 /* ---------- admin shell ---------- */
-.kj-admin { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
-.kj-sidebar { background: var(--kj-surface); border-right: 1px solid var(--kj-line); padding: .75rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-.kj-sidebar .nav-link { color: var(--kj-ink-2); border-radius: .375rem; padding: .45rem .6rem; font-size: .875rem; display: flex; align-items: center; gap: .5rem; }
+/* The sidebar floats as a rounded panel; the active item is a dark green pill. */
+.kj-admin { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.kj-sidebar {
+  background: rgba(255,255,255,.78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: var(--kj-radius-lg); box-shadow: var(--kj-shadow-sm);
+  margin: .75rem 0 .75rem .75rem; padding: .9rem .75rem;
+  position: sticky; top: .75rem; height: calc(100vh - 1.5rem); overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+.kj-sidebar .nav-link {
+  color: var(--kj-ink-2); border-radius: .9rem; padding: .55rem .8rem; font-size: .9rem; font-weight: 500;
+  display: flex; align-items: center; gap: .6rem;
+}
 .kj-sidebar .nav-link:hover { background: var(--kj-green-50); color: var(--kj-green-900); }
-.kj-sidebar .nav-link.active { background: var(--kj-green-700); color: #fff; font-weight: 600; }
-.kj-sidebar .nav-heading { font-size: .625rem; text-transform: uppercase; letter-spacing: .1em; color: var(--kj-ink-3); font-weight: 600; padding: .75rem .6rem .25rem; }
-.kj-topbar { background: var(--kj-surface); border-bottom: 1px solid var(--kj-line); padding: .6rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
-.kj-content { padding: 1.25rem; }
+.kj-sidebar .nav-link.active { background: var(--kj-green-900); color: #fff; font-weight: 600; box-shadow: 0 8px 18px -10px rgba(11,61,32,.7); }
+.kj-sidebar .nav-heading { font-size: .75rem; color: var(--kj-ink-3); font-weight: 600; padding: 1rem .8rem .3rem; }
+.kj-sidebar-user {
+  margin-top: auto; display: flex; align-items: center; gap: .6rem;
+  padding: .75rem .4rem .2rem; border-top: 1px solid var(--kj-line);
+}
+.kj-avatar {
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--kj-green-100); color: var(--kj-green-900); font-weight: 700; font-size: .8rem;
+}
+.kj-topbar { background: transparent; padding: 1rem 1.75rem .25rem; display: flex; align-items: center; gap: .75rem; }
+.kj-topbar-title { font-size: .95rem; font-weight: 700; margin: 0; }
+.kj-content { padding: 1rem 1.75rem 2rem; }
 @media (max-width: 991.98px) {
   .kj-admin { grid-template-columns: 1fr; }
-  .kj-sidebar { position: static; height: auto; }
+  .kj-sidebar { position: static; height: auto; margin: .75rem .75rem 0; }
+  .kj-topbar, .kj-content { padding-left: 1rem; padding-right: 1rem; }
 }
 
+/* Side panels in the dealer and account areas share the pill navigation. */
+.kj-panel .nav-link { color: var(--kj-ink-2); border-radius: .8rem; padding: .5rem .75rem; font-weight: 500; }
+.kj-panel .nav-link:hover { background: var(--kj-green-50); color: var(--kj-green-900); }
+.kj-panel .nav-link.active { background: var(--kj-green-900); color: #fff; font-weight: 600; }
+
 /* ---------- tables ---------- */
+.table { --bs-table-bg: transparent; }
 .table thead th {
   background: var(--kj-green-50);
-  font-size: .6875rem;
-  text-transform: uppercase;
-  letter-spacing: .06em;
+  font-size: .75rem;
+  letter-spacing: .02em;
   color: var(--kj-ink-3);
   font-weight: 600;
-  border-bottom-color: var(--kj-line);
+  border-bottom: 0;
   white-space: nowrap;
 }
-.table > :not(caption) > * > * { border-bottom-color: var(--kj-line); }
+.table thead th:first-child { border-radius: .75rem 0 0 .75rem; }
+.table thead th:last-child  { border-radius: 0 .75rem .75rem 0; }
+.table > :not(caption) > * > * { border-bottom-color: var(--kj-line); padding-top: .6rem; padding-bottom: .6rem; }
+.table > tbody > tr:last-child > * { border-bottom: 0; }
 
 /* ---------- forms ---------- */
 .form-control, .form-select {
   border-color: var(--kj-line);
-  border-radius: .375rem;
+  border-radius: .75rem;
   font-size: .875rem;
+  background-color: var(--kj-surface);
 }
+.form-control-lg, .form-select-lg { border-radius: 1rem; }
+.input-group > .form-control:first-child { border-top-left-radius: 999px; border-bottom-left-radius: 999px; padding-left: 1.1rem; }
 .form-control:focus, .form-select:focus {
   border-color: var(--kj-green-400);
-  box-shadow: 0 0 0 .2rem rgba(21, 112, 58, .12);
+  box-shadow: 0 0 0 .25rem rgba(79, 178, 115, .18);
 }
-.form-label { font-size: .8125rem; font-weight: 600; color: var(--kj-ink-2); margin-bottom: .25rem; }
+.form-label { font-size: .8125rem; font-weight: 600; color: var(--kj-ink-2); margin-bottom: .3rem; }
+.alert { border-radius: var(--kj-radius); border: 0; }
+.modal-content { border: 0; border-radius: var(--kj-radius-lg); box-shadow: var(--kj-shadow); }
+.nav-tabs { --bs-nav-tabs-border-color: var(--kj-line); }
+.nav-pills { --bs-nav-pills-border-radius: 999px; --bs-nav-pills-link-active-bg: var(--kj-green-900); }
+.pagination { --bs-pagination-border-radius: 999px; --bs-pagination-active-bg: var(--kj-green-900); --bs-pagination-active-border-color: var(--kj-green-900); --bs-pagination-color: var(--kj-green-900); gap: .25rem; }
+.page-link { border-radius: 999px !important; }
 
 /* OTP entry: one wide, spaced field beats six inputs on a low-end Android keyboard */
 .kj-otp-input {
@@ -318,3 +461,15 @@ kbd {
   .kj-callback { right: 0; left: 0; bottom: 0; width: auto; border-radius: .75rem .75rem 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .kj-callback.is-open { animation: none; } }
+
+/* ---------- restyle fixes ---------- */
+/* Bootstrap's .h1–.h6 utility classes reset the weight to 500; keep headings bold. */
+.h1, .h2, .h3, .h4, .h5, .h6 { font-family: var(--kj-font); font-weight: 700; letter-spacing: -.025em; }
+.kj-header .nav-link { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .kj-header .nav-link { padding: .4rem .55rem !important; font-size: .8125rem; }
+  .kj-header .navbar-nav { margin-left: .5rem !important; }
+}
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 { font-weight: 800; letter-spacing: -.04em; line-height: 1.08; }
+.kj-header .btn { white-space: nowrap; }
+.alert-secondary { background: var(--kj-surface); color: var(--kj-ink-2); box-shadow: var(--kj-shadow-sm); }
