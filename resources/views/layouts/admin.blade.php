@@ -5,11 +5,11 @@
 @section('body')
 <div class="kj-admin">
     <aside class="kj-sidebar">
-        <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 px-2 py-2 text-decoration-none">
-            <img src="{{ asset('assets/brand/logo-mark.svg') }}" alt="" width="30" height="30">
+        <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 px-2 pb-2 text-decoration-none">
+            <img src="{{ asset('assets/brand/logo-mark.svg') }}" alt="" width="40" height="40">
             <span>
-                <span class="d-block fw-bold" style="font-family:Archivo,sans-serif; letter-spacing:-.02em;">{{ __('Tractor Sarthi') }}</span>
-                <span class="d-block mono text-muted-2" style="font-size:.625rem;">{{ __('ADMIN PANEL') }}</span>
+                <span class="d-block fw-bold lh-sm" style="font-size:1.05rem; letter-spacing:-.02em;">Tractor <span class="kj-accent p-0" style="background:none;">Sarthi</span></span>
+                <span class="d-block text-muted-2" style="font-size:.75rem;">{{ __('Admin panel') }}</span>
             </span>
         </a>
 
@@ -178,24 +178,24 @@
                 <li><a class="nav-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}" href="{{ route('admin.roles.index') }}">{{ __('Roles & permissions') }}</a></li>
             @endcan
         </ul>
+
+        <div class="kj-sidebar-user">
+            <span class="kj-avatar">{{ auth()->user()->initials }}</span>
+            <span class="flex-grow-1 text-truncate">
+                <span class="d-block small fw-semibold text-truncate">{{ auth()->user()->name }}</span>
+                <span class="d-block text-muted-2 text-truncate" style="font-size:.72rem;">{{ auth()->user()->getRoleNames()->first() }}</span>
+            </span>
+            <form method="POST" action="{{ route('logout') }}">@csrf
+                <button class="btn btn-outline-secondary btn-sm px-2" type="submit" title="{{ __('Log out') }}" aria-label="{{ __('Log out') }}">&#x21AA;</button>
+            </form>
+        </div>
     </aside>
 
     <div>
         <div class="kj-topbar">
-            <h1 class="h6 mb-0 flex-grow-1">@yield('page_title', __('Dashboard'))</h1>
-            <span class="badge badge-ok">{{ auth()->user()->getRoleNames()->first() }}</span>
-            <div class="dropdown">
-                <button class="btn btn-sm btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">{{ auth()->user()->name }}</button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="{{ route('home') }}">{{ __('View website') }}</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
-                        <form method="POST" action="{{ route('logout') }}">@csrf
-                            <button class="dropdown-item" type="submit">{{ __('Log out') }}</button>
-                        </form>
-                    </li>
-                </ul>
-            </div>
+            <span class="kj-topbar-title flex-grow-1">@yield('page_title', __('Dashboard'))</span>
+            <a href="{{ route('home') }}" class="btn btn-outline-secondary btn-sm">{{ __('View website') }}</a>
+            <span class="kj-chip">{{ auth()->user()->getRoleNames()->first() }}</span>
         </div>
 
         <div class="kj-content">
